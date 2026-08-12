@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Management - AutoPro Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#76777d",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-high": "#dce9ff",
+                      "warning-amber": "#F59E0B",
+                      "inverse-primary": "#bec6e0",
+                      "on-secondary-fixed": "#390c00",
+                      "secondary-fixed": "#ffdbd0",
+                      "primary": "#000000",
+                      "on-secondary": "#ffffff",
+                      "success-green": "#10B981",
+                      "surface-tint": "#565e74",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-fixed": "#271901",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-container": "#271901",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "primary-fixed-dim": "#bec6e0",
+                      "inverse-surface": "#213145",
+                      "on-surface-variant": "#45464d",
+                      "secondary-fixed-dim": "#ffb59d",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-container": "#98805d",
+                      "slate-surface": "#F8FAFC",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary-fixed": "#131b2e",
+                      "on-secondary-container": "#5d1900",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#ac3400",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed": "#fcdeb5",
+                      "tertiary": "#000000",
+                      "on-error-container": "#93000a",
+                      "electric-blue": "#3B82F6",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "primary-container": "#131b2e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "secondary-container": "#fd6b36",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-fixed": "#dae2fd",
+                      "outline-variant": "#c6c6cd",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#832600",
+                      "on-background": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "stack-lg": "48px",
+                      "stack-md": "24px",
+                      "stack-sm": "12px",
+                      "gutter": "16px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "title-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "status-label": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "status-label": [
+                              "13px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-sm min-h-screen flex flex-col md:flex-row pb-[80px] md:pb-0 pt-[64px] md:pt-0">
+<!-- Top Navigation (Desktop) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/70 dark:bg-surface-container/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm hidden md:flex">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-on-surface">AutoPro Manager</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface-bright focus:border-secondary focus:ring-1 focus:ring-secondary outline-none text-body-sm transition-all w-64 text-on-surface" placeholder="Search inventory..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest/50 transition-colors text-on-surface-variant dark:text-outline active:scale-95 duration-100 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest/50 transition-colors text-on-surface-variant dark:text-outline active:scale-95 duration-100 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Mechanic profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a mechanic in a brightly lit, modern auto shop. The mechanic is wearing a dark charcoal work shirt. The background is slightly blurred with crisp tools visible. The lighting is bright and even, highlighting a clean and premium aesthetic. 8k resolution, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFAFM4MKA6id5Pu4M2YrumC9Fm0C3MSH1cNSB-JuT3MRfZf6AKV5lMe_1mw15JbbjNN5pkgjR8pKVC35kdauCf2zzBOUrxvWkZEEGcWL67yNOk_RwxK1NIc-AdkRjnbr2V-D7diA95Dv-5Q4aVadtzdAhfWw6Zq_x_Me2u8SDFlhFiJ3KKJBTJcHHSMJn2wW9PwjraZcO36G_0wxNLiCyZfK-84xJwp_6INKCaiZvDnX9zfZCFiZ0e"/>
+</div>
+</div>
+</header>
+<!-- Top Nav Mobile Replacement -->
+<header class="md:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<span class="font-title-md text-title-md font-bold text-primary">Inventory</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary text-on-secondary shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</header>
+<!-- Side Navigation (Desktop) -->
+<nav class="hidden md:flex flex-col h-full p-4 h-screen w-64 fixed left-0 top-0 bg-slate-surface dark:bg-surface-container-low border-r border-outline-variant/20 z-40 mt-16 pt-6">
+<div class="flex-1 overflow-y-auto pt-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                Work Orders
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary text-on-secondary font-medium transition-all duration-200 ease-in-out font-body-lg text-body-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                Customers
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/20 space-y-2 pb-6">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 w-full md:pl-64 flex flex-col items-center max-w-7xl mx-auto md:pt-24 px-4 md:px-8">
+<!-- Desktop Header & Actions -->
+<div class="w-full hidden md:flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Stock Inventory</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your workshop parts and fluids.</p>
+</div>
+<button class="h-10 px-6 rounded-lg bg-secondary text-on-secondary font-body-sm font-medium shadow-sm hover:scale-[0.98] transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Añadir Producto
+            </button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="w-full flex flex-col md:flex-row gap-4 mb-6">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">qr_code_scanner</span>
+<input class="w-full pl-12 pr-4 py-3 rounded-xl border border-outline-variant/50 bg-surface-lowest focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none font-body-lg text-body-lg text-on-surface transition-all" placeholder="Scan or search part number..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="px-4 py-2 rounded-lg bg-surface-variant text-on-surface font-status-label text-status-label whitespace-nowrap border border-outline-variant/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> All Categories
+                </button>
+<button class="px-4 py-2 rounded-lg bg-surface-lowest text-on-surface font-status-label text-status-label whitespace-nowrap border border-outline-variant/30 flex items-center gap-1 hover:bg-surface-variant/50">
+                    Low Stock
+                </button>
+<button class="px-4 py-2 rounded-lg bg-surface-lowest text-on-surface font-status-label text-status-label whitespace-nowrap border border-outline-variant/30 flex items-center gap-1 hover:bg-surface-variant/50">
+                    Fluids
+                </button>
+</div>
+</div>
+<!-- Stock List (Bento-ish / Apple Native Feel) -->
+<div class="w-full bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 overflow-hidden mb-8">
+<ul class="divide-y divide-outline-variant/20">
+<!-- List Item: Normal Stock -->
+<li class="p-4 hover:bg-surface-bright transition-colors group cursor-pointer flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 border border-outline-variant/30 overflow-hidden flex items-center justify-center">
+<img alt="Synthetic Oil 5W-30" class="w-full h-full object-cover" data-alt="A close up product shot of a premium, synthetic motor oil bottle. 5W-30 viscosity label is clearly visible. The lighting is studio quality, bright, and modern, reflecting off the clean plastic bottle against a pure white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADtVxQpA87js4nQt-W3GufylfR_iv6NK_fAI9oOZQiqZUN36644Wc40kKyFlYGqRAv3rw5KzxbNqGUSPVHKVr1PRXdOH_SX78VBH2M87msi62YOau3ErbnlI7QVQBlmyG3ySzHZgI0ItTH3mVO_Owg5GkHIJ8woLWRQmgj-dNPrgqFU8iYuLq1xmkMbsvjkJcgT6CROtkzLqdb244n-hozHJoWr2uboXNrRLuiYnLBZmr-2-ZqPuPM"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Synthetic Motor Oil 5W-30</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SKU: OIL-5W30-1L</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fluids</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-success-green bg-success-green/10 px-2 py-0.5 rounded-md">148 IN STOCK</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</li>
+<!-- List Item: Low Stock (Warning) -->
+<li class="p-4 hover:bg-surface-bright transition-colors group cursor-pointer flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 border border-outline-variant/30 overflow-hidden flex items-center justify-center">
+<img alt="Brake Pads Ceramic" class="w-full h-full object-cover" data-alt="A macro photography shot of high performance ceramic brake pads. The pads have a textured dark grey surface with silver backing plates. Professional lighting highlights the precision engineering. Bright, clean, white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF6dcEp1mWSi4Ae5vO_FST8Tr9aclcnpiSyYh2yHTCIjAyla323UJsRPlbigdR3tPaW1sv4_MUQzUlNnPTJQXctC6N6OvsJjXkiV39veUP-irpn0T_xElaIDlDhN2w0PQWDvtuaBOREF95FxytWcaPTv5CWJAdnRAadDbR2-jeVFHNxQJf96CfDBDE6Ifw4EtvTX-gnmOk0HOOgDsj1CdoC-2iM0Q442_PEGfJwlrnqmGKvTFRgE7P"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Ceramic Brake Pads - Front</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SKU: BRK-CER-F-01</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Brakes</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-warning-amber bg-warning-amber/10 px-2 py-0.5 rounded-md">8 IN STOCK</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</li>
+<!-- List Item: Out of Stock (Error) -->
+<li class="p-4 hover:bg-surface-bright transition-colors group cursor-pointer flex items-center gap-4 opacity-80">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 border border-outline-variant/30 overflow-hidden flex items-center justify-center">
+<img alt="Oil Filter High Flow" class="w-full h-full object-cover" data-alt="A clean, isolated product shot of a modern automotive oil filter. The filter is cylindrical and black with clear white text indicating part numbers. Shot in a bright, high-key studio environment with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE8W4uswlhDaxkLtTyRZLZc7LXd5tpvqjx17hasAJLeo886MTa3RqapqgMj16U883gSwoT1-w7TZIoozVKcKjUkJHvcZ3MsmspS57cGU2_xQgNx9sfPVUydwbVvH-6CsJIwxn5uBzCbSjKjmqJCuI6gYnJIUh9WmynK9CciVKzeB27CGdFmkfhLWnHW3WPINiB8_ep6BIhKzZo_0u6mzIdpz06aFTv_99gmb-H_4K9C_tnZOxDZ-sE"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">High Flow Oil Filter</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SKU: FLT-OIL-HF99</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Filters</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-error bg-error/10 px-2 py-0.5 rounded-md">0 IN STOCK</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</li>
+<!-- List Item: Normal Stock -->
+<li class="p-4 hover:bg-surface-bright transition-colors group cursor-pointer flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex-shrink-0 border border-outline-variant/30 overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-[24px]">battery_charging_full</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">AGM Battery 12V 70Ah</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SKU: BAT-AGM-70</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Electrical</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-success-green bg-success-green/10 px-2 py-0.5 rounded-md">24 IN STOCK</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</li>
+</ul>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface/70 dark:bg-surface-container/70 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(15,23,42,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-status-label text-status-label">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="assignment">assignment</span>
+<span class="font-status-label text-status-label">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-container font-semibold active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="precision_manufacturing" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="font-status-label text-status-label">Parts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-status-label text-status-label">Profile</span>
+</a>
+</nav>
+<style>
+        /* Custom Utilities */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</body></html>

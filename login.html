@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es" class="light" id="htmlRoot">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RPM Pro - Autenticación Taller (PC & Mobile)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hanken Grotesk, Orbitron, Barlow, Outfit, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF4500',
+                            amber: '#D97706',
+                            navy: '#0F172A',
+                            darkBg: '#05070A',
+                            cardBg: '#FFFFFF',
+                            slateBorder: '#CBD5E1',
+                        }
+                    },
+                    fontFamily: {
+                        hanken: ['Hanken Grotesk', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        barlow: ['Barlow', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .dark body {
+            background-color: #05070A;
+            color: #F8FAFC;
+        }
+
+        /* Multilayer Agency Shadow ($50k USD Design System) */
+        .agency-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 12px 32px -4px rgba(15,23,42,0.08);
+        }
+        .dark .agency-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Focus Visible High Contrast Rings */
+        :focus-visible {
+            outline: 3px solid #FF4500 !important;
+            outline-offset: 2px !important;
+        }
+
+        .btn-agency {
+            background: linear-gradient(135deg, #FF4500 0%, #D97706 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            box-shadow: 0 10px 25px -5px rgba(255, 69, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 48px;
+        }
+        .btn-agency:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(255, 69, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-gray-100">
+
+    <!-- HEADER LOGIN -->
+    <header class="p-6 flex items-center justify-between max-w-7xl mx-auto w-full">
+        <a href="index.html" class="flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-orange-600 rounded-xl">
+            <div class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-md">
+                <span class="material-symbols-outlined font-black text-xl" aria-hidden="true">oil_barrel</span>
+            </div>
+            <span class="font-orbitron font-extrabold text-xl text-slate-900 dark:text-white tracking-widest">RPM<span class="text-orange-600">PRO</span></span>
+        </a>
+
+        <div class="flex items-center gap-3">
+            <button onclick="toggleTheme()" aria-label="Cambiar modo claro / oscuro" class="min-w-[48px] min-h-[48px] p-2.5 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/15 text-slate-800 dark:text-yellow-400 hover:bg-slate-200 transition-colors flex items-center justify-center focus-visible:ring-2 focus-visible:ring-orange-600">
+                <span class="material-symbols-outlined text-xl" id="themeIcon" aria-hidden="true">wb_sunny</span>
+            </button>
+            <a href="index.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-3 font-mono text-xs font-bold text-slate-700 dark:text-gray-300 hover:text-orange-600 transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
+                Volver a la Web
+            </a>
+        </div>
+    </header>
+
+    <!-- LANDMARK PRINCIPAL FORMULARIO LOGIN (SPLIT SCREEN PC / 1 COLUMNA RESPONSIVE MOBILE) -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+        
+        <div class="w-full max-w-4xl agency-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+            
+            <!-- PANEL IZQUIERDO: DECORATIVO RACING BRANDING (Oculto en pantallas pequeñas) -->
+            <div class="hidden lg:flex lg:col-span-5 bg-slate-900 text-white p-10 flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-tr from-orange-600/30 via-transparent to-slate-950 pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-4">
+                    <span class="px-3 py-1 bg-orange-600 text-white font-mono text-[11px] font-extrabold uppercase rounded-full tracking-widest">SISTEMA OPERATIVO</span>
+                    <h2 class="font-hanken font-black text-3xl tracking-tight leading-tight">ACCESO CONTROLADO DE TALLER</h2>
+                    <p class="font-outfit text-slate-300 text-sm font-semibold">Consola de operaciones para mecánicos, diagnóstico OBD-II y control de inventario en fosa.</p>
+                </div>
+
+                <div class="relative z-10 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md space-y-3 font-mono text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Estado Servidor:</span>
+                        <span class="text-emerald-400 font-bold flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> ONLINE
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Box Activos:</span>
+                        <span class="text-white font-bold">3 Fosas / 1 Elevador</span>
+                    </div>
+                </div>
+
+                <div class="relative z-10 font-mono text-[11px] text-slate-400">
+                    RPM Pro Systems v4.8 • Encriptación SSL 256-bit
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO: FORMULARIO LOGIN (REPLICADO 100% EN MOBILE RESPONSIVE) -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-6">
+                
+                <div class="space-y-2">
+                    <span class="px-3 py-1 bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-400 font-mono text-[11px] font-extrabold uppercase rounded-full border border-orange-300">INICIO DE SESIÓN</span>
+                    <h1 class="font-hanken font-black text-3xl text-slate-900 dark:text-white uppercase">BIENVENIDO DE NUEVO</h1>
+                    <p class="font-outfit text-slate-600 dark:text-gray-400 text-sm font-semibold">Ingrese sus credenciales de taller o utilice autenticación biométrica.</p>
+                </div>
+
+                <!-- Formulario Login con Previsión de Zoom iOS (text-base) -->
+                <form action="dashboard.html" method="GET" class="space-y-4">
+                    <div>
+                        <label for="username" class="block font-mono text-xs font-bold text-slate-800 dark:text-gray-200 mb-1">Usuario / Legajo Mecánico</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg" aria-hidden="true">badge</span>
+                            <input id="username" type="text" required placeholder="Ej: carlos.rossi" class="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 rounded-xl text-base font-bold text-slate-900 dark:text-white focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]"/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="password" class="block font-mono text-xs font-bold text-slate-800 dark:text-gray-200">Contraseña de Acceso</label>
+                            <a href="#" onclick="alert('Contacte al Administrador del Taller para restablecer su clave.')" class="text-xs font-mono font-bold text-orange-600 hover:underline">¿Olvidó su clave?</a>
+                        </div>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg" aria-hidden="true">lock</span>
+                            <input id="password" type="password" required placeholder="••••••••••••" class="w-full pl-10 pr-12 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 rounded-xl text-base font-bold text-slate-900 dark:text-white focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]"/>
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="Mostrar u ocultar contraseña" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white min-w-[48px] min-h-[48px] flex items-center justify-center">
+                                <span class="material-symbols-outlined text-xl" id="eyeIcon" aria-hidden="true">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <input id="remember" type="checkbox" class="w-4 h-4 text-orange-600 rounded border-slate-300 focus-visible:ring-2 focus-visible:ring-orange-600"/>
+                        <label for="remember" class="font-outfit text-xs font-semibold text-slate-700 dark:text-gray-300">Recordar sesión en esta terminal de Box</label>
+                    </div>
+
+                    <!-- Botón Principal Submit (Min-Height 48px) -->
+                    <button type="submit" class="w-full btn-agency py-4 font-hanken font-extrabold text-sm uppercase tracking-wider rounded-xl cursor-pointer flex items-center justify-center gap-2 min-h-[48px]">
+                        <span>INGRESAR AL CONSOLE DE TALLER</span>
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                    </button>
+                </form>
+
+                <!-- Divisor O BIOMÉTRICO -->
+                <div class="relative flex items-center justify-center my-2">
+                    <div class="border-t border-slate-300 dark:border-white/10 w-full"></div>
+                    <span class="bg-white dark:bg-slate-900 px-3 font-mono text-[11px] font-bold text-slate-500 uppercase absolute">O INGRESO RÁPIDO</span>
+                </div>
+
+                <!-- Botón Biométrico / Face ID (Mobile Touch 48px) -->
+                <button type="button" onclick="handleBiometricLogin()" aria-label="Iniciar sesión con huella dactilar o Face ID" class="w-full py-3.5 px-4 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 border border-slate-300 dark:border-white/20 rounded-xl text-slate-800 dark:text-gray-100 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-3 transition-all cursor-pointer min-h-[48px]">
+                    <span class="material-symbols-outlined text-sky-600 text-2xl font-bold" aria-hidden="true">fingerprint</span>
+                    <span>Ingreso Biométrico / Face ID</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER LOGIN -->
+    <footer class="p-6 text-center font-mono text-xs text-slate-500">
+        © 2026 RPM Pro Systems • Todos los derechos reservados.
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        function toggleTheme() {
+            const htmlRoot = document.getElementById('htmlRoot');
+            const themeIcon = document.getElementById('themeIcon');
+            const isDark = htmlRoot.classList.contains('dark');
+
+            if (isDark) {
+                htmlRoot.classList.remove('dark');
+                htmlRoot.classList.add('light');
+                themeIcon.textContent = 'wb_sunny';
+            } else {
+                htmlRoot.classList.remove('light');
+                htmlRoot.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.textContent = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.textContent = 'visibility';
+            }
+        }
+
+        function handleBiometricLogin() {
+            const btn = event.currentTarget;
+            btn.innerHTML = `<span class="material-symbols-outlined text-orange-600 text-2xl font-bold animate-spin">sync</span> <span>Verificando Huella / Face ID...</span>`;
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 800);
+        }
+    </script>
+</body>
+</html>

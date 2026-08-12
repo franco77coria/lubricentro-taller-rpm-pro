@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es" class="light" id="htmlRoot">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ProMechanic - Panel de Control & Gestión de Lubricentro (WCAG AAA Modo Sol)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Barlow, Inter, Outfit, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF4500',
+                            amber: '#D97706',
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            lightBg: '#F8FAFC',
+                            cardBg: '#FFFFFF',
+                            border: '#94A3B8',
+                            cyan: '#0284C7',
+                            emerald: '#059669',
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        barlow: ['Barlow', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark body {
+            background-color: #07080B;
+            color: #F3F4F6;
+        }
+
+        /* High Contrast Daylight Card (WCAG AAA Outdoor Certified) */
+        .daylight-card {
+            background: #FFFFFF;
+            border: 2px solid #CBD5E1;
+            box-shadow: 0 4px 14px 0 rgba(15, 23, 42, 0.08);
+        }
+        .dark .daylight-card {
+            background: rgba(22, 27, 34, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Focus Visible High Contrast Rings */
+        :focus-visible {
+            outline: 3px solid #FF4500 !important;
+            outline-offset: 2px !important;
+        }
+
+        /* Custom Scrollbar for Sidebar (Fixed Bug: overflow-y-auto max-h-[calc(100vh-4rem)]) */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #FF4500;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-slate-100 text-slate-900 dark:bg-black dark:text-gray-100">
+
+    <!-- NAVBAR SUPERIOR ALTO CONTRASTE PARA USO BAJO EL SOL -->
+    <header class="fixed top-0 left-0 right-0 h-16 bg-white dark:bg-slate-900 border-b-2 border-slate-300 dark:border-white/15 z-40 px-4 flex items-center justify-between shadow-sm">
+        <!-- Izquierda: Logo & Botón Mobile Menu -->
+        <div class="flex items-center gap-4">
+            <button id="mobileMenuBtn" aria-label="Abrir menú de navegación" class="lg:hidden min-w-[48px] min-h-[48px] p-2 text-slate-900 dark:text-gray-100 hover:text-black dark:hover:text-white rounded-lg focus-visible:ring-2 focus-visible:ring-orange-600 flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl font-bold" aria-hidden="true">menu</span>
+            </button>
+            <a href="index.html" class="flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-orange-600 rounded-lg">
+                <div class="w-9 h-9 rounded-xl bg-orange-600 text-slate-950 flex items-center justify-center shadow-md font-black">
+                    <span class="material-symbols-outlined font-black text-xl" aria-hidden="true">oil_barrel</span>
+                </div>
+                <span class="font-orbitron font-black text-lg text-slate-950 dark:text-white tracking-wider">RPM<span class="text-orange-600">PRO</span></span>
+            </a>
+            <span class="hidden md:inline-block px-3 py-1 text-[11px] font-mono font-black rounded-full bg-orange-100 text-orange-950 border border-orange-400 dark:bg-orange-950 dark:text-orange-300">
+                BOX #1 — LUBRICENTRO & TALLER
+            </span>
+        </div>
+
+        <!-- Centro: Buscador de Patentes / Vehículos -->
+        <div class="hidden sm:flex items-center flex-1 max-w-md mx-6">
+            <div class="relative w-full">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-700 text-lg font-black" aria-hidden="true">search</span>
+                <input 
+                    id="searchPlate"
+                    type="search" 
+                    aria-label="Buscar por patente, cliente o ficha de servicio"
+                    onkeyup="filterTableByPlate()"
+                    placeholder="Buscar por Patente (ej: AF-942-RS), Cliente o Ficha..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-white/20 rounded-xl text-base font-black text-slate-950 dark:text-white placeholder-slate-600 focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]"
+                />
+            </div>
+        </div>
+
+        <!-- Derecha: Estado de Turnos, Toggle Modo Sol & Perfil -->
+        <div class="flex items-center gap-3">
+            <!-- Theme Toggle Button -->
+            <button onclick="toggleTheme()" aria-label="Cambiar entre modo claro y modo oscuro" class="min-w-[48px] min-h-[48px] p-2.5 rounded-xl bg-slate-100 dark:bg-white/10 border-2 border-slate-300 dark:border-white/20 text-slate-900 dark:text-yellow-400 hover:bg-slate-200 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-600 flex items-center justify-center" title="Cambiar Modo Sol / Modo Noche">
+                <span class="material-symbols-outlined text-xl" id="themeIcon" aria-hidden="true">wb_sunny</span>
+            </button>
+
+            <button onclick="alert('Generando nueva orden de trabajo en Box #1...')" class="hidden sm:flex items-center gap-2 px-4 py-3 bg-orange-600 text-slate-950 font-orbitron font-black text-xs rounded-xl hover:bg-orange-700 transition-colors shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                <span class="material-symbols-outlined text-sm font-black" aria-hidden="true">add</span>
+                <span>NUEVA ORDEN</span>
+            </button>
+            <div class="flex items-center gap-3 pl-2 border-l-2 border-slate-300 dark:border-white/15">
+                <div class="w-10 h-10 rounded-full bg-slate-950 text-white font-mono font-black flex items-center justify-center text-sm border-2 border-orange-600">
+                    CR
+                </div>
+                <div class="hidden md:block text-left">
+                    <p class="text-xs font-black text-slate-950 dark:text-white leading-none">Mecánico Jefe</p>
+                    <p class="text-[10px] font-mono font-black text-slate-700 dark:text-gray-300 mt-0.5">Carlos Rossi</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL (SIDEBAR + CONTENIDO) -->
+    <div class="flex pt-16 min-h-screen">
+        
+        <!-- SIDEBAR DE NAVEGACIÓN (FIXED BUG: overflow-y-auto + max-h-[calc(100vh-4rem)]) -->
+        <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-64 bg-white dark:bg-slate-900 border-r-2 border-slate-300 dark:border-white/15 p-4 z-30 transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 overflow-y-auto max-h-[calc(100vh-4rem)] custom-scrollbar flex flex-col justify-between shadow-md">
+            
+            <div class="space-y-6">
+                <!-- Sección 1: Gestión de Taller -->
+                <div>
+                    <p class="text-[11px] font-mono font-black uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-3 px-3">Panel Principal</p>
+                    <nav aria-label="Navegación del Panel Principal" class="space-y-1 font-barlow font-black">
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-orange-600 text-slate-950 font-black text-sm shadow-md focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+                            <span>Tablero General</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">build</span>
+                            <span>Órdenes de Trabajo</span>
+                            <span class="ml-auto px-2 py-0.5 text-[10px] font-mono font-black rounded-full bg-orange-100 text-orange-950">4 Activas</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+                            <span>Turnos & Agendamiento</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Sección 2: Inventario & Lubricantes -->
+                <div>
+                    <p class="text-[11px] font-mono font-black uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-3 px-3">Stock & Repuestos</p>
+                    <nav aria-label="Navegación de Stock e Inventario" class="space-y-1 font-barlow font-black">
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">inventory_2</span>
+                            <span>Control de Stock</span>
+                            <span class="ml-auto px-2 py-0.5 text-[10px] font-mono font-black rounded-full bg-red-100 text-red-950">2 Bajo Stock</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">oil_barrel</span>
+                            <span>Catálogo Aceites & Filtros</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">directions_car</span>
+                            <span>Historial de Vehículos</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Sección 3: Finanzas & Reportes -->
+                <div>
+                    <p class="text-[11px] font-mono font-black uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-3 px-3">Reportes & Ajustes</p>
+                    <nav aria-label="Navegación de Reportes y Ajustes" class="space-y-1 font-barlow font-black">
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
+                            <span>Caja & Facturación</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-900 dark:text-gray-100 hover:bg-slate-100 dark:hover:bg-white/5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">settings</span>
+                            <span>Configuración Box</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Footer Sidebar: Botón Salir -->
+            <div class="pt-6 border-t-2 border-slate-300 dark:border-white/15 mt-6">
+                <a href="login.html" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-red-700 dark:text-red-400 font-black font-barlow text-sm hover:bg-red-50 transition-colors focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- OVERLAY PARA MOBILE SIDEBAR -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-20 hidden lg:hidden"></div>
+
+        <!-- CONTENIDO PRINCIPAL EN ALTO CONTRASTE BAJO EL SOL -->
+        <main class="flex-1 lg:ml-64 p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl mx-auto custom-scrollbar">
+            
+            <!-- ENCABEZADO Y TELEMETRÍA DE HOY -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-orbitron text-2xl sm:text-3xl font-black text-slate-950 dark:text-white">
+                        TABLERO DE <span class="text-orange-600">CONTROL DE TALLER</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-800 dark:text-gray-200 font-mono font-black mt-1">
+                        Lectura WCAG AAA de alta visibilidad para trabajo en fosa y sol directo.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="px-3.5 py-2 rounded-xl daylight-card text-xs font-mono font-black text-slate-950 dark:text-gray-100 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true"></span>
+                        3 Elevadores Activos
+                    </span>
+                    <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-mono text-xs font-black flex items-center gap-2 hover:bg-sky-700 transition-colors shadow-md focus-visible:ring-2 focus-visible:ring-orange-600 min-h-[48px]">
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+                        Ver Landing Page pública
+                    </a>
+                </div>
+            </div>
+
+            <!-- METRICAS KPI / TARJETAS EN ESTILO ALTO CONTRASTE -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- KPI 1: Vehículos Hoy -->
+                <div class="daylight-card p-5 rounded-2xl relative overflow-hidden group hover:border-orange-500 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-black text-slate-800 dark:text-gray-200 uppercase tracking-wider">Vehículos Atendidos Hoy</span>
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-900 flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined font-black" aria-hidden="true">directions_car</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-orbitron font-black text-3xl text-slate-950 dark:text-white">18</span>
+                        <span class="text-xs font-mono font-black text-emerald-800 dark:text-emerald-400">+25% vs ayer</span>
+                    </div>
+                    <div class="w-full bg-slate-300 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-orange-600 h-full rounded-full" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Litros de Aceite Despachados -->
+                <div class="daylight-card p-5 rounded-2xl relative overflow-hidden group hover:border-amber-500 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-black text-slate-800 dark:text-gray-200 uppercase tracking-wider">Aceite Despachado</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined font-black" aria-hidden="true">oil_barrel</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-orbitron font-black text-3xl text-slate-950 dark:text-white">72.5 L</span>
+                        <span class="text-xs font-mono font-black text-amber-900 dark:text-amber-300">Sintético 5W30 Top</span>
+                    </div>
+                    <div class="w-full bg-slate-300 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-amber-600 h-full rounded-full" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Facturación Diaria -->
+                <div class="daylight-card p-5 rounded-2xl relative overflow-hidden group hover:border-emerald-500 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-black text-slate-800 dark:text-gray-200 uppercase tracking-wider">Recaudación Estimada</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined font-black" aria-hidden="true">attach_money</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-orbitron font-black text-3xl text-slate-950 dark:text-white">$1,480,000</span>
+                        <span class="text-xs font-mono font-black text-emerald-800 dark:text-emerald-400">ARS</span>
+                    </div>
+                    <div class="w-full bg-slate-300 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-emerald-600 h-full rounded-full" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Turnos Pendientes -->
+                <div class="daylight-card p-5 rounded-2xl relative overflow-hidden group hover:border-sky-500 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-black text-slate-800 dark:text-gray-200 uppercase tracking-wider">Turnos Restantes</span>
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined font-black" aria-hidden="true">schedule</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-orbitron font-black text-3xl text-slate-950 dark:text-white">6</span>
+                        <span class="text-xs font-mono font-black text-sky-900 dark:text-sky-300">Próximo 15:30 hs</span>
+                    </div>
+                    <div class="w-full bg-slate-300 h-2.5 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-sky-600 h-full rounded-full" style="width: 40%;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TABLA DE ORDENES DE TRABAJO ACTIVAS EN BOXES -->
+            <div class="daylight-card rounded-2xl p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-orbitron text-lg font-black text-slate-950 dark:text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined text-orange-600 font-black" aria-hidden="true">engineering</span>
+                            ÓRDENES DE TRABAJO EN PROCESO
+                        </h2>
+                        <p class="text-xs text-slate-800 dark:text-gray-200 font-mono font-black">Vehículos actualmente en servicio en los boxes del lubricentro.</p>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs">
+                        <button id="btnFilterAll" onclick="filterOrders('all')" class="px-4 py-2.5 bg-orange-600 text-slate-950 font-black rounded-lg shadow-sm min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">Todas</button>
+                        <button id="btnFilterPit" onclick="filterOrders('pit')" class="px-4 py-2.5 bg-slate-200 dark:bg-white/10 text-slate-950 dark:text-white font-black rounded-lg border-2 border-slate-300 min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">En Fosa/Elevador</button>
+                    </div>
+                </div>
+
+                <!-- Tabla Responsiva de Alta Visibilidad -->
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left text-sm border-collapse" id="ordersTable">
+                        <thead>
+                            <tr class="border-b-2 border-slate-300 dark:border-white/15 font-mono text-xs font-black text-slate-950 dark:text-gray-100 uppercase tracking-wider bg-slate-200 dark:bg-slate-800/80">
+                                <th class="py-3 px-4">Box</th>
+                                <th class="py-3 px-4">Vehículo & Patente</th>
+                                <th class="py-3 px-4">Servicio Contratado</th>
+                                <th class="py-3 px-4">Mecánico Asignado</th>
+                                <th class="py-3 px-4">Estado</th>
+                                <th class="py-3 px-4 text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y-2 divide-slate-200 dark:divide-white/10 font-sans">
+                            <!-- Fila 1 -->
+                            <tr class="order-row hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors" data-status="pit">
+                                <td class="py-4 px-4 font-mono font-black text-orange-600">BOX #1</td>
+                                <td class="py-4 px-4">
+                                    <p class="font-black text-slate-950 dark:text-white">Volkswagen Amarok V6</p>
+                                    <p class="text-xs font-mono font-black text-slate-700 dark:text-gray-300">Patente: AF-942-RS (2023)</p>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/15 rounded text-xs font-mono font-black">Service Rápido Shell Helix 5W30 + 4 Filtros</span>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100 font-bold">Carlos Rossi</td>
+                                <td class="py-4 px-4">
+                                    <span class="px-3 py-1 text-xs font-mono font-black rounded-full bg-orange-100 text-orange-950 border border-orange-400 flex items-center gap-1.5 w-max">
+                                        <span class="w-2 h-2 rounded-full bg-orange-600 animate-ping" aria-hidden="true"></span>
+                                        Cambio de Filtro
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 text-right">
+                                    <button onclick="alert('Orden BOX #1 Finalizada con éxito.')" class="px-4 py-2.5 bg-orange-600 text-slate-950 font-mono font-black text-xs rounded-lg hover:bg-orange-700 transition-colors shadow-sm cursor-pointer min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">Finalizar</button>
+                                </td>
+                            </tr>
+
+                            <!-- Fila 2 -->
+                            <tr class="order-row hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors" data-status="pit">
+                                <td class="py-4 px-4 font-mono font-black text-sky-600">BOX #2</td>
+                                <td class="py-4 px-4">
+                                    <p class="font-black text-slate-950 dark:text-white">Toyota Hilux 2.8 D-4D</p>
+                                    <p class="text-xs font-mono font-black text-slate-700 dark:text-gray-300">Patente: AD-512-JK (2021)</p>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/15 rounded text-xs font-mono font-black">Cambio Aceite Sintético Castrol Edge + Pastillas Frenos</span>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100 font-bold">Lucas Gómez</td>
+                                <td class="py-4 px-4">
+                                    <span class="px-3 py-1 text-xs font-mono font-black rounded-full bg-sky-100 text-sky-950 border border-sky-400 flex items-center gap-1.5 w-max">
+                                        <span class="w-2 h-2 rounded-full bg-sky-600" aria-hidden="true"></span>
+                                        Escaneo OBD-II
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 text-right">
+                                    <button onclick="alert('Detalles de Ficha VIN cargados.')" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 text-slate-950 dark:text-white font-mono font-black text-xs rounded-lg hover:bg-slate-300 transition-colors cursor-pointer min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">Detalles</button>
+                                </td>
+                            </tr>
+
+                            <!-- Fila 3 -->
+                            <tr class="order-row hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors" data-status="ready">
+                                <td class="py-4 px-4 font-mono font-black text-emerald-700 dark:text-emerald-400">BOX #3</td>
+                                <td class="py-4 px-4">
+                                    <p class="font-black text-slate-950 dark:text-white">Ford Ranger Raptor</p>
+                                    <p class="text-xs font-mono font-black text-slate-700 dark:text-gray-300">Patente: AE-789-LL (2022)</p>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/15 rounded text-xs font-mono font-black">Aceite Mobil 1 0W20 High Mileage + Alineación</span>
+                                </td>
+                                <td class="py-4 px-4 text-slate-900 dark:text-gray-100 font-bold">Matías Fernández</td>
+                                <td class="py-4 px-4">
+                                    <span class="px-3 py-1 text-xs font-mono font-black rounded-full bg-emerald-100 text-emerald-950 border border-emerald-400 flex items-center gap-1.5 w-max">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                                        Listo para entrega
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 text-right">
+                                    <button onclick="alert('Cobro registrado. Ficha QR enviada a cliente.')" class="px-4 py-2.5 bg-emerald-600 text-white font-mono font-black text-xs rounded-lg hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">Cobrar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN STOCK CRÍTICO DE LUBRICANTES CON SOPORTE COMPLETO MODO OSCURO -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Tarjeta 1: Alerta Stock Aceites (Con dark:bg-red-950/40) -->
+                <div class="lg:col-span-6 daylight-card p-6 rounded-2xl space-y-4">
+                    <div class="flex items-center justify-between border-b-2 border-slate-300 dark:border-white/15 pb-3">
+                        <h3 class="font-orbitron font-black text-slate-950 dark:text-white text-base flex items-center gap-2">
+                            <span class="material-symbols-outlined text-red-600 font-black" aria-hidden="true">warning</span>
+                            STOCK CRÍTICO DE ACEITES
+                        </h3>
+                        <span class="text-xs font-mono font-black text-red-700 dark:text-red-400">Reponer Urgente</span>
+                    </div>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <!-- Item 1 -->
+                        <div class="p-4 bg-red-100 dark:bg-red-950/60 border-2 border-red-300 dark:border-red-800 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="font-black text-slate-950 dark:text-white">Shell Helix Ultra 5W-30 (Bidón 4L)</p>
+                                <p class="text-slate-800 dark:text-gray-300 font-bold">SKU: SH-HLX-5W30-4L</p>
+                            </div>
+                            <div class="text-right flex items-center gap-3">
+                                <div>
+                                    <span class="text-red-900 dark:text-red-300 font-black text-sm block">2 unidades</span>
+                                    <p class="text-[11px] text-slate-800 dark:text-gray-300 font-bold">Mínimo: 10 u.</p>
+                                </div>
+                                <button onclick="alert('Pedido de reposición generado para Shell Helix Ultra.')" class="px-3.5 py-2.5 bg-red-600 text-white font-mono text-[11px] font-black rounded-lg hover:bg-red-700 transition-colors shadow-sm cursor-pointer min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">
+                                    Pedir
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="p-4 bg-amber-100 dark:bg-amber-950/60 border-2 border-amber-300 dark:border-amber-800 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="font-black text-slate-950 dark:text-white">Filtro de Aceite Mann-Filter W712/95</p>
+                                <p class="text-slate-800 dark:text-gray-300 font-bold">SKU: MN-W71295</p>
+                            </div>
+                            <div class="text-right flex items-center gap-3">
+                                <div>
+                                    <span class="text-amber-950 dark:text-amber-300 font-black text-sm block">4 unidades</span>
+                                    <p class="text-[11px] text-slate-800 dark:text-gray-300 font-bold">Mínimo: 12 u.</p>
+                                </div>
+                                <button onclick="alert('Pedido de reposición generado para Mann Filter.')" class="px-3.5 py-2.5 bg-amber-600 text-white font-mono text-[11px] font-black rounded-lg hover:bg-amber-700 transition-colors shadow-sm cursor-pointer min-h-[48px] focus-visible:ring-2 focus-visible:ring-orange-600">
+                                    Pedir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Resumen del Día -->
+                <div class="lg:col-span-6 daylight-card p-6 rounded-2xl space-y-4">
+                    <h3 class="font-orbitron font-black text-slate-950 dark:text-white text-base flex items-center gap-2 border-b-2 border-slate-300 dark:border-white/15 pb-3">
+                        <span class="material-symbols-outlined text-sky-600 font-black" aria-hidden="true">tune</span>
+                        ESTADO DE OPERACIONES BOXES
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border-2 border-slate-300 dark:border-white/15">
+                            <p class="font-mono text-xs font-black text-slate-800 dark:text-gray-200 uppercase">Tiempo Medio Service</p>
+                            <p class="font-orbitron font-black text-2xl text-orange-600 dark:text-orange-400 mt-1">22 MIN</p>
+                        </div>
+                        <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border-2 border-slate-300 dark:border-white/15">
+                            <p class="font-mono text-xs font-black text-slate-800 dark:text-gray-200 uppercase">Fosas Disponibles</p>
+                            <p class="font-orbitron font-black text-2xl text-emerald-800 dark:text-emerald-400 mt-1">1 LIBRE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        // Filter Table JS
+        function filterOrders(filter) {
+            const rows = document.querySelectorAll('.order-row');
+            const btnAll = document.getElementById('btnFilterAll');
+            const btnPit = document.getElementById('btnFilterPit');
+
+            if (filter === 'all') {
+                rows.forEach(r => r.style.display = '');
+                btnAll.className = 'px-4 py-2.5 bg-orange-600 text-slate-950 font-black rounded-lg shadow-sm min-h-[48px]';
+                btnPit.className = 'px-4 py-2.5 bg-slate-200 dark:bg-white/10 text-slate-950 dark:text-white font-black rounded-lg border-2 border-slate-300 min-h-[48px]';
+            } else {
+                rows.forEach(r => {
+                    r.style.display = (r.getAttribute('data-status') === 'pit') ? '' : 'none';
+                });
+                btnPit.className = 'px-4 py-2.5 bg-orange-600 text-slate-950 font-black rounded-lg shadow-sm min-h-[48px]';
+                btnAll.className = 'px-4 py-2.5 bg-slate-200 dark:bg-white/10 text-slate-950 dark:text-white font-black rounded-lg border-2 border-slate-300 min-h-[48px]';
+            }
+        }
+
+        // Search Input Filter by Plate
+        function filterTableByPlate() {
+            const query = document.getElementById('searchPlate').value.toLowerCase();
+            const rows = document.querySelectorAll('.order-row');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const htmlRoot = document.getElementById('htmlRoot');
+            const themeIcon = document.getElementById('themeIcon');
+            const isDark = htmlRoot.classList.contains('dark');
+
+            if (isDark) {
+                htmlRoot.classList.remove('dark');
+                htmlRoot.classList.add('light');
+                themeIcon.textContent = 'wb_sunny';
+            } else {
+                htmlRoot.classList.remove('light');
+                htmlRoot.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            }
+        }
+
+        // Sidebar Controls
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            const isOpen = !sidebar.classList.contains('-translate-x-full');
+            if (isOpen) {
+                sidebar.classList.add('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            } else {
+                sidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>

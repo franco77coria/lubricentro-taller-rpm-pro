@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AutoPro Manager - Tablero</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-high": "#dce9ff",
+                        "warning-amber": "#F59E0B",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-fixed": "#390c00",
+                        "secondary-fixed": "#ffdbd0",
+                        "primary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "success-green": "#10B981",
+                        "surface-tint": "#565e74",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-container": "#271901",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-surface": "#213145",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-container": "#98805d",
+                        "slate-surface": "#F8FAFC",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#5d1900",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#ac3400",
+                        "surface": "#f8f9ff",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "electric-blue": "#3B82F6",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "primary-container": "#131b2e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-container": "#fd6b36",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed": "#dae2fd",
+                        "outline-variant": "#c6c6cd",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#832600",
+                        "on-background": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "stack-lg": "48px",
+                        "stack-md": "24px",
+                        "stack-sm": "12px",
+                        "gutter": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "status-label": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "status-label": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles to ensure mobile feel on desktop browsers for preview purposes */
+        html, body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+</head>
+<body class="bg-slate-surface text-on-surface font-body-sm min-h-screen relative pb-32">
+<!-- Mobile Top Header -->
+<header class="pt-14 pb-4 px-container-margin flex justify-between items-end sticky top-0 bg-slate-surface/90 backdrop-blur-xl z-40">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Tablero</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex flex-col gap-stack-md">
+<!-- Metrics Bento Grid -->
+<section class="px-container-margin grid grid-cols-2 gap-gutter">
+<!-- Metric Card: Orders -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 flex flex-col justify-between aspect-square relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-variant rounded-full opacity-50 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">assignment</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-bright px-2 py-1 rounded-md border border-outline-variant/30">12</span>
+</div>
+<div class="relative z-10 mt-auto">
+<p class="font-title-md text-title-md text-primary">Órdenes</p>
+<p class="font-status-label text-status-label text-on-surface-variant">Activas hoy</p>
+</div>
+</div>
+<!-- Metric Card: Ready -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 flex flex-col justify-between aspect-square relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-success-green/10 rounded-full opacity-50 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start relative z-10">
+<div class="w-10 h-10 rounded-full bg-success-green/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-success-green">check_circle</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-bright px-2 py-1 rounded-md border border-outline-variant/30">4</span>
+</div>
+<div class="relative z-10 mt-auto">
+<p class="font-title-md text-title-md text-primary">Listos</p>
+<p class="font-status-label text-status-label text-on-surface-variant">Para entrega</p>
+</div>
+</div>
+<!-- Metric Card: Stock Alert -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 col-span-2 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-warning-amber/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-warning-amber">inventory_2</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-primary">Stock Bajo</p>
+<p class="font-status-label text-status-label text-on-surface-variant">3 repuestos críticos</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</section>
+<!-- Recent Activity List -->
+<section class="px-container-margin flex flex-col gap-stack-sm">
+<div class="flex justify-between items-center mb-2">
+<h2 class="font-title-md text-title-md text-primary">Actividad Reciente</h2>
+<a class="font-status-label text-status-label text-secondary-container hover:opacity-80 transition-opacity" href="#">Ver todo</a>
+</div>
+<div class="flex flex-col gap-base">
+<!-- Activity Item 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 flex items-center justify-between gap-4 active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4 truncate">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">directions_car</span>
+</div>
+<div class="truncate">
+<p class="font-body-lg text-body-lg font-semibold text-primary truncate">Ford Ranger 2021</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Cambio de aceite • Juan P.</p>
+</div>
+</div>
+<span class="shrink-0 px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-status-label text-status-label">En Proceso</span>
+</div>
+<!-- Activity Item 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 flex items-center justify-between gap-4 active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4 truncate">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">build</span>
+</div>
+<div class="truncate">
+<p class="font-body-lg text-body-lg font-semibold text-primary truncate">Toyota Hilux 2019</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Frenos traseros • Carlos G.</p>
+</div>
+</div>
+<span class="shrink-0 px-3 py-1 rounded-full bg-warning-amber/10 text-warning-amber font-status-label text-status-label">Pausado</span>
+</div>
+<!-- Activity Item 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 flex items-center justify-between gap-4 active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4 truncate">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">electric_car</span>
+</div>
+<div class="truncate">
+<p class="font-body-lg text-body-lg font-semibold text-primary truncate">Nissan Leaf 2022</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Diagnóstico escáner • Luis M.</p>
+</div>
+</div>
+<span class="shrink-0 px-3 py-1 rounded-full bg-success-green/10 text-success-green font-status-label text-status-label">Finalizado</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-secondary-container text-on-secondary rounded-full shadow-[0_8px_24px_rgba(253,107,54,0.4)] flex items-center justify-center hover:scale-95 active:scale-90 transition-transform z-40 focus:outline-none focus:ring-4 focus:ring-secondary-container/30">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<!-- Bottom Navigation Bar (Generated from JSON schema) -->
+<!-- Content logic applied: Home is highlighted as it best matches the 'Tablero' intent -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface/70 dark:bg-surface-container/70 backdrop-blur-xl border-t-0 shadow-[0_-4px_20px_rgba(15,23,42,0.05)] rounded-t-xl transition-all">
+<!-- Home (Active Tab) -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-container font-semibold active:bg-surface-variant/30 scale-100 active:scale-90 duration-150 p-2 rounded-xl flex-1" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-status-label text-status-label">Home</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl flex-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">assignment</span>
+<span class="font-status-label text-status-label">Orders</span>
+</a>
+<!-- Parts -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl flex-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">precision_manufacturing</span>
+<span class="font-status-label text-status-label">Parts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:bg-surface-variant/30 active:scale-90 duration-150 p-2 rounded-xl flex-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">person</span>
+<span class="font-status-label text-status-label">Profile</span>
+</a>
+</nav>
+</body></html>

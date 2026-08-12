@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AutoPro Manager - Control de Stock</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#76777d",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "surface-container-high": "#dce9ff",
+                    "warning-amber": "#F59E0B",
+                    "inverse-primary": "#bec6e0",
+                    "on-secondary-fixed": "#390c00",
+                    "secondary-fixed": "#ffdbd0",
+                    "primary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "success-green": "#10B981",
+                    "surface-tint": "#565e74",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary-fixed": "#271901",
+                    "surface-variant": "#d3e4fe",
+                    "tertiary-container": "#271901",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary-fixed-dim": "#bec6e0",
+                    "inverse-surface": "#213145",
+                    "on-surface-variant": "#45464d",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-container": "#98805d",
+                    "slate-surface": "#F8FAFC",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#131b2e",
+                    "on-secondary-container": "#5d1900",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#ac3400",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed": "#fcdeb5",
+                    "tertiary": "#000000",
+                    "on-error-container": "#93000a",
+                    "electric-blue": "#3B82F6",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "primary-container": "#131b2e",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-container": "#fd6b36",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#dae2fd",
+                    "outline-variant": "#c6c6cd",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#832600",
+                    "on-background": "#0b1c30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "stack-lg": "48px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "title-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "status-label": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "status-label": ["13px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-slate-surface text-on-surface antialiased min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin h-16">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer">menu</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AutoPro Manager</span>
+</div>
+<div class="flex flex-1 max-w-md mx-8 hidden md:flex items-center relative">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded-lg focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary text-body-sm font-body-sm" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-full">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-full">settings</button>
+<img alt="Mechanic profile avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant/30" data-alt="A professional headshot of a mechanic in a workshop setting, wearing clean dark grey overalls. Bright, modern light-mode lighting, exuding trust and premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX2RQihk02JHVFWoDlXXv3iT2xk8K4EHTn5OIKCOrm_8JsT-IZ0Y6_uWR1D95JvOcte6iglDKrqNWhiISoEjOflfnh7YcopOeJ4LXMN7wKuIPA0QFyVp7d_yY2TrT6xDaCkeVqlWrB_G7Jj5yZGwBh0XGrN4-xuyD_6K8JF2MPY1vyd_2-7_fx4sFuWwTst24HZG-kVgAeZ90YslKmYT3_pOxXO_rXNP7Nb9qhXwAXT87Rsw_cxZW8"/>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-slate-surface border-r border-outline-variant/20 hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 pt-16 z-40 transition-all duration-200 ease-in-out">
+<div class="p-6 flex flex-col items-center border-b border-outline-variant/20">
+<img alt="Workshop Logo" class="w-16 h-16 rounded-lg mb-2 object-cover" data-alt="A clean, minimalist logo of an elite garage, featuring a metallic wrench and a sleek automotive silhouette on a pure white background. High-contrast, premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8X6e26IPccsLHsZxJTW_9-FvpbFiPJTetW2bjflP2sg4aCVxm9Euf7ZeJRYdI54kWWL72PtwyiMB1h6cQ5yWACVj9BUIeFxqw8HxCldlvW_ykZKdilYULoGKqHcGbqrGrPJ_lCOSiii-CnR2koTbg3VMoSpMcngvS3JixcXYptYcVKJ87b5KrJMuXaWmZ6jYmns-2Zi6yzmryCh3plj9Rnpajlu1x4CTEby2pvgtXK6FXOCyZyXQm"/>
+<h2 class="font-title-md text-title-md text-primary font-bold">ProMechanic</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Elite Garage</p>
+</div>
+<div class="p-4 flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-body-lg text-body-lg">Work Orders</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg bg-secondary text-on-secondary font-medium shadow-sm active:scale-95 duration-100 transition-transform" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-lg text-body-lg">Inventory</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-lg text-body-lg">Customers</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-lg text-body-lg">Reports</span>
+</a>
+</div>
+<div class="p-4 border-t border-outline-variant/20">
+<button class="w-full bg-secondary text-on-secondary font-body-sm text-body-sm py-2 rounded-lg font-semibold hover:bg-secondary-container transition-colors mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Work Order
+            </button>
+<a class="flex items-center gap-3 p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-20 md:pt-24 pb-24 md:pb-8 px-4 md:pl-72 md:pr-container-margin w-full flex-1">
+<!-- Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-md gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary">Control de Stock</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Gestión de piezas, lubricantes y suministros</p>
+</div>
+<button class="bg-secondary text-on-secondary h-10 px-6 rounded-lg font-body-sm text-body-sm font-semibold hover:scale-95 transition-transform shadow-sm flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">add</span> Nuevo Producto
+            </button>
+</div>
+<!-- Filters & Search Bar -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.02)] border border-outline-variant/20 mb-stack-md flex flex-col md:flex-row gap-4 items-center">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-surface border border-outline-variant/30 rounded-lg focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary font-body-sm text-body-sm" placeholder="Buscar por nombre o SKU..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 hide-scrollbar">
+<button class="px-4 py-2 bg-surface-variant text-on-surface rounded-full font-status-label text-status-label whitespace-nowrap border border-outline-variant/20">Todos</button>
+<button class="px-4 py-2 bg-slate-surface text-on-surface-variant hover:bg-surface-variant rounded-full font-status-label text-status-label whitespace-nowrap border border-outline-variant/20 transition-colors">Lubricantes</button>
+<button class="px-4 py-2 bg-slate-surface text-on-surface-variant hover:bg-surface-variant rounded-full font-status-label text-status-label whitespace-nowrap border border-outline-variant/20 transition-colors">Filtros</button>
+<button class="px-4 py-2 bg-slate-surface text-on-surface-variant hover:bg-surface-variant rounded-full font-status-label text-status-label whitespace-nowrap border border-outline-variant/20 transition-colors">Repuestos</button>
+</div>
+</div>
+<!-- Low Stock Alert -->
+<div class="bg-error-container text-on-error-container p-4 rounded-xl mb-stack-md flex items-start gap-3 shadow-sm border border-error/20">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<h3 class="font-title-md text-title-md text-error">Alerta de Stock Bajo</h3>
+<p class="font-body-sm text-body-sm mt-1 opacity-90">3 productos están por debajo del nivel mínimo recomendado. Considere reabastecer pronto.</p>
+</div>
+</div>
+<!-- Inventory Data Grid -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.02)] border border-outline-variant/20 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-surface border-b border-outline-variant/20">
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase">Producto / SKU</th>
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase">Categoría</th>
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-right">Cantidad</th>
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-right">Precio Unit.</th>
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center">Estado</th>
+<th class="p-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-surface/50 transition-colors">
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold text-primary">Aceite Sintético 5W-30</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">SKU: LUB-5W30-01</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm text-on-surface">Lubricantes</td>
+<td class="p-4 font-label-caps text-label-caps text-primary text-right">24L</td>
+<td class="p-4 font-label-caps text-label-caps text-primary text-right">$12.50</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant text-on-surface font-status-label text-status-label text-[11px]">En Stock</span>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">edit</button>
+</td>
+</tr>
+<!-- Row 2 (Low Stock) -->
+<tr class="hover:bg-slate-surface/50 transition-colors bg-error-container/10">
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold text-primary">Filtro de Aceite Universal</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">SKU: FLT-OIL-UNV</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm text-on-surface">Filtros</td>
+<td class="p-4 font-label-caps text-label-caps text-error text-right font-bold">3 unid.</td>
+<td class="p-4 font-label-caps text-label-caps text-primary text-right">$8.00</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-error text-on-error font-status-label text-status-label text-[11px]">Bajo</span>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">edit</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-surface/50 transition-colors">
+<td class="p-4">
+<p class="font-body-sm text-body-sm font-semibold text-primary">Pastillas de Freno Delanteras</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">SKU: REP-BRK-FRT</p>
+</td>
+<td class="p-4 font-body-sm text-body-sm text-on-surface">Repuestos</td>
+<td class="p-4 font-label-caps text-label-caps text-primary text-right">12 juegos</td>
+<td class="p-4 font-label-caps text-label-caps text-primary text-right">$45.00</td>
+<td class="p-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant text-on-surface font-status-label text-status-label text-[11px]">En Stock</span>
+</td>
+<td class="p-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">edit</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Placeholder -->
+<div class="p-4 border-t border-outline-variant/20 flex justify-between items-center bg-slate-surface">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mostrando 1-3 de 128 productos</span>
+<div class="flex gap-2">
+<button class="p-1 rounded bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1 rounded bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:bg-surface-variant"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface/70 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(15,23,42,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-status-label text-status-label mt-1 text-[11px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[24px]">assignment</span>
+<span class="font-status-label text-status-label mt-1 text-[11px]">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-semibold active:bg-surface-variant/30 transition-colors p-2 rounded-lg active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+<span class="font-status-label text-status-label mt-1 text-[11px]">Parts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-status-label text-status-label mt-1 text-[11px]">Profile</span>
+</a>
+</nav>
+</body></html>
